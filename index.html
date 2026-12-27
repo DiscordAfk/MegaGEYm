@@ -497,10 +497,11 @@ async function vcCheck(btn){
  controls.forEach(el=>el.disabled=true)
  msg.textContent='Модель проверяет ответ…'
  try{
-   const data=await vcRequest('generate',{model,prompt:p,stream:false,think:false,options:{temperature:0.15,num_ctx:8192,num_predict:1400}})
+   const data=await vcRequest('generate',{model,prompt:p+"\nДай краткий отзыв студенту до 180 слов. Начни с конкретной ошибки, если она есть. Не пересказывай конспект. /no_think",stream:false,think:false,options:{temperature:0.15,num_ctx:4096,num_batch:128,num_predict:950}})
    msg.textContent=p===vcPrompt(r)?data.response||'Модель не вернула текст. Попробуй другую модель.':'Ответ изменился. Повтори проверку.'
  }catch(e){msg.textContent=e.message}finally{controls.forEach(el=>el.disabled=false)}
 }
+
 
 ;
 function polish1(D){
